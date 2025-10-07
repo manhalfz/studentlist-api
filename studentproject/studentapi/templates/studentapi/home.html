@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'studentapi/style.css' %}">
+</head>
+<body>
+    <h1>All Students</h1>
+    <ul>
+        {% for student in students %}
+            <li>
+                <strong>{{ student.name }}</strong>
+                <span>Roll Number: {{ student.roll_number }}</span>
+                <span>Branch: {{ student.branch }}</span>
+                <span>Year: {{ student.year }}</span>
+                <span>GPA: {{ student.gpa }}</span>
+            </li>
+        {% empty %}
+            <li>No students available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
